@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shape Builder by SWC</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Shape Builder <span class="by">by SWC</span></h1>
+    <div class="actions">
+      <button id="btn-download-svg" class="btn">Download SVG</button>
+      <button id="btn-download-png" class="btn">Download PNG</button>
+      <a id="btn-about" class="btn ghost" href="#about">About</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="controls">
+      <div class="card">
+        <label for="prompt" class="label">Describe your shape</label>
+        <textarea id="prompt" class="prompt" rows="4" placeholder="Examples: large blue circle with soft glow, 7 pointed star gradient purple to cyan, rounded rectangle 320 by 180 with 16 radius, polygon 9 sides with pink fill and gold border"></textarea>
+        <div class="row">
+          <button id="btn-generate" class="btn primary">Generate</button>
+          <button id="btn-random" class="btn">Randomise</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row">
+          <div class="field">
+            <label class="label">Shape</label>
+            <select id="shape">
+              <option>auto</option>
+              <option>circle</option>
+              <option>ellipse</option>
+              <option>rectangle</option>
+              <option>rounded-rectangle</option>
+              <option>triangle</option>
+              <option>polygon</option>
+              <option>star</option>
+              <option>heart</option>
+              <option>blob</option>
+              <option>cloud</option>
+              <option>ring</option>
+              <option>donut</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">Width</label>
+            <input id="width" type="number" min="10" max="1200" value="320"/>
+          </div>
+          <div class="field">
+            <label class="label">Height</label>
+            <input id="height" type="number" min="10" max="1200" value="240"/>
+          </div>
+          <div class="field">
+            <label class="label">Rotation</label>
+            <input id="rotation" type="number" min="0" max="360" value="0"/>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label">Fill</label>
+            <select id="fill-type">
+              <option>solid</option>
+              <option>linear-gradient</option>
+              <option>radial-gradient</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="label">Fill A</label>
+            <input id="fill-a" type="color" value="#8a5cff"/>
+          </div>
+          <div class="field">
+            <label class="label">Fill B</label>
+            <input id="fill-b" type="color" value="#4be7ff"/>
+          </div>
+          <div class="field">
+            <label class="label">Opacity</label>
+            <input id="opacity" type="range" min="0" max="1" step="0.05" value="1"/>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label">Stroke</label>
+            <input id="stroke" type="color" value="#ffffff"/>
+          </div>
+          <div class="field">
+            <label class="label">Stroke width</label>
+            <input id="stroke-width" type="number" min="0" max="40" value="2"/>
+          </div>
+          <div class="field">
+            <label class="label">Corners</label>
+            <input id="corner" type="number" min="0" max="160" value="24"/>
+          </div>
+          <div class="field">
+            <label class="label">Points or sides</label>
+            <input id="points" type="number" min="3" max="32" value="5"/>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label class="label">Glow</label>
+            <input id="glow" type="range" min="0" max="60" step="1" value="24"/>
+          </div>
+          <div class="field">
+            <label class="label">Softness</label>
+            <input id="soft" type="range" min="0" max="60" step="1" value="16"/>
+          </div>
+          <div class="field">
+            <label class="label">Seed</label>
+            <input id="seed" type="number" min="0" max="999999" value="0"/>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="canvas-wrap">
+        <svg id="svg" viewBox="0 0 800 600" width="800" height="600" aria-label="Shape stage"></svg>
+      </div>
+      <div class="panel">
+        <h2>Similar options</h2>
+        <div id="similar" class="similar-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <section id="about" class="about card">
+    <h3>About</h3>
+    <p>Describe a shape in plain English then generate an editable vector. Tweak options, randomise variants, and download as SVG or PNG. No external libraries, fully client side.</p>
+  </section>
+
+  <footer class="footer">
+    <p>Made for real world designers and makers. No accounts or tracking.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
