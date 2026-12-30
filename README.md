@@ -22,3 +22,7 @@ Push to GitHub and turn on GitHub Pages. Root or docs folder both fine.
 ## Licence
 
 MIT
+
+## Tool update
+
+Swap shape dimensions while keeping the current seed and colours.

@@ -537,3 +537,13 @@
   generateSimilar(startCfg);
 
 })();
+// Swap width / height
+;(() => {
+  const field = id => document.getElementById(id);
+  const control = field('toolExtra');
+  control.addEventListener('click', () => {
+    const w = field('width'), h = field('height');
+    [w.value, h.value] = [h.value, w.value];
+    w.dispatchEvent(new Event('input', {bubbles: true}));
+  });
+})();
